@@ -1,0 +1,9 @@
+1. **¿Qué columnas eliminaron inicialmente del dataset y por qué?**
+* En este caso, observamos que la columna "asientos_traseros_plegables" tiene un porcentaje altísimo de nulos (70%), al igual que la "fecha_registro" que tiene un 50% de valores nulos. Vamos a eliminar ambas generando una nueva variable agrupe las variables con un porcentaje de nulos mayor al 50%. Además, la columna capacidad_deposito cuenta con 100% de valores nulos.
+
+2. **Manejo de nulos, explicar qué se hizo con los nulos por cada columna**
+* Empezando por el target, el precio tenía un porcentaje muy bajo de nulos, por lo que optamos por eliminarlos para limpiar la columna. Las siguiente variables tenían un porcnetaje importante de nulos (superior al 10%) y son variables categóricas, por lo que hemos sustituido los nulos imputando la moda en : tipo_coche, marca, bluetooth,alerta_lim_velocidad,aire_acondicionado y color. En el caso de la fecha_registro, que contaba con un 49% de nulos, la hemos elminado también.
+
+3.**Análisis univariable, explicar alguna información interesante encontrada**
+* Variables numércias: hemos detectado mediante .describe().T y el uso de histogramas que la columna "km" tiene un valor negativo, hemos filtrado y revisado, para posteriormente eliminarlo. En el caso de las columnas "precio" y "potencia" existem una serie de valores alejados de la media, pero no podemos tratarlos como outliers y eliminarlos, de momento. Hemos suavizado la tendencia del target con el uso del logaritmo en base 10.
+* Variables categóricas: En el caso de la variable "tipo_gasolina", hemos detectado que tiene varios valores iguales escritos de forma diferente (Diesel y diesel), hemos unificado los conceptos. Hemos unificado también los conceptos "hybrid_petrol" y "electro" como "otros". Quedando así, solamente 3 valores.
